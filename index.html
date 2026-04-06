@@ -4,8 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MantraSphere Innovations - 10th District Annual Convocation</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Preconnect for faster font loading -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    
+    <!-- Load fonts with display=swap for faster text rendering -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    
+    <!-- Fallback for non-JS -->
+    <noscript>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+    </noscript>
+    
     <style>
         * {
             margin: 0;
@@ -14,7 +28,7 @@
         }
 
         body {
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
             background: linear-gradient(135deg, #8B0000 0%, #DC143C 20%, #0f3460 40%, #1a1a2e 60%, #DC143C 80%, #FFD700 100%);
             background-size: 400% 400%;
             animation: festiveGradient 20s ease infinite;
@@ -49,6 +63,7 @@
             z-index: 0;
             opacity: 0.5;
             box-shadow: inset 0 0 20px rgba(255, 215, 0, 0.2);
+            will-change: opacity;
         }
 
         .curtain-left {
@@ -61,7 +76,7 @@
             border-left: 2px solid rgba(0, 212, 255, 0.3);
         }
 
-        /* Sparkle Effects */
+        /* Sparkle Effects - Optimized */
         .sparkles {
             position: fixed;
             top: 0;
@@ -71,6 +86,7 @@
             overflow: hidden;
             z-index: 0;
             pointer-events: none;
+            contain: strict;
         }
 
         .sparkle {
@@ -78,6 +94,7 @@
             font-size: 20px;
             opacity: 0;
             animation: sparkle-animation 3s infinite;
+            will-change: transform, opacity;
         }
 
         @keyframes sparkle-animation {
@@ -85,7 +102,7 @@
             50% { opacity: 1; transform: scale(1.5) rotate(180deg); }
         }
 
-        /* Firework Particles */
+        /* Firework Particles - Optimized */
         .fireworks {
             position: fixed;
             top: 0;
@@ -95,6 +112,7 @@
             overflow: hidden;
             z-index: 0;
             pointer-events: none;
+            contain: strict;
         }
 
         .firework {
@@ -103,6 +121,7 @@
             height: 5px;
             border-radius: 50%;
             animation: firework-burst 2s ease-out infinite;
+            will-change: transform, opacity;
         }
 
         @keyframes firework-burst {
@@ -136,10 +155,11 @@
                 0 0 30px rgba(0, 212, 255, 0.15),
                 inset 0 0 50px rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 215, 0, 0.3);
-            animation: slideDown 1s ease-out;
+            animation: slideDown 0.6s ease-out;
             position: relative;
             overflow: hidden;
             backdrop-filter: blur(10px);
+            will-change: transform;
         }
 
         .mantrasphere-banner::before {
@@ -260,7 +280,7 @@
         @keyframes slideDown {
             from {
                 opacity: 0;
-                transform: translateY(-100px);
+                transform: translateY(-50px);
             }
             to {
                 opacity: 1;
@@ -280,10 +300,11 @@
                 0 0 40px rgba(0, 212, 255, 0.15),
                 inset 0 0 60px rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 215, 0, 0.4);
-            animation: slideDown 1.2s ease-out 0.3s both;
+            animation: slideDown 0.8s ease-out 0.1s both;
             position: relative;
             overflow: hidden;
             backdrop-filter: blur(10px);
+            will-change: transform;
         }
 
         .header-section::before {
@@ -345,6 +366,7 @@
             position: relative;
             animation: float 3s ease-in-out infinite;
             border: 3px solid rgba(255, 215, 0, 0.6);
+            will-change: transform;
         }
 
         .logo-container::before {
@@ -418,7 +440,7 @@
             margin: 25px 0;
             position: relative;
             z-index: 1;
-            animation: fadeInScale 1.5s ease-out;
+            animation: fadeInScale 1s ease-out;
         }
 
         @keyframes fadeInScale {
@@ -605,10 +627,11 @@
                 0 0 50px rgba(0, 212, 255, 0.15),
                 inset 0 0 80px rgba(255, 255, 255, 0.5);
             border: 1px solid rgba(255, 215, 0, 0.3);
-            animation: fadeInUp 1.2s ease-out 0.6s both;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
             position: relative;
             overflow: hidden;
             backdrop-filter: blur(10px);
+            will-change: transform;
         }
 
         .main-card::before {
@@ -676,7 +699,7 @@
         @keyframes fadeInUp {
             from {
                 opacity: 0;
-                transform: translateY(80px);
+                transform: translateY(40px);
             }
             to {
                 opacity: 1;
@@ -1078,7 +1101,7 @@
             border-radius: 35px;
             padding: 40px;
             margin: 30px 0;
-            animation: fadeInUp 1.2s ease-out 0.9s both;
+            animation: fadeInUp 0.8s ease-out 0.3s both;
             box-shadow: 
                 0 25px 70px rgba(0, 0, 0, 0.3),
                 0 0 50px rgba(255, 215, 0, 0.15),
@@ -1086,6 +1109,7 @@
             border: 1px solid rgba(255, 215, 0, 0.3);
             position: relative;
             overflow: hidden;
+            will-change: transform;
         }
 
         .social-section::before {
@@ -1207,7 +1231,7 @@
                 rgba(139, 0, 0, 0.95) 50%, 
                 rgba(15, 52, 96, 0.95) 100%);
             border-radius: 35px;
-            animation: fadeInUp 1.2s ease-out 1.2s both;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
             box-shadow: 
                 0 25px 70px rgba(0, 0, 0, 0.5),
                 0 0 50px rgba(255, 215, 0, 0.2),
@@ -1215,6 +1239,7 @@
             border: 1px solid rgba(255, 215, 0, 0.4);
             position: relative;
             overflow: hidden;
+            will-change: transform;
         }
 
         .footer::before {
@@ -1490,7 +1515,7 @@
             }
         }
 
-        /* Loading Screen - FANCY */
+        /* Loading Screen - OPTIMIZED */
         .loader {
             position: fixed;
             top: 0;
@@ -1502,7 +1527,7 @@
             justify-content: center;
             align-items: center;
             z-index: 9999;
-            transition: opacity 0.8s, visibility 0.8s;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
         }
 
         .loader.hidden {
@@ -1522,7 +1547,7 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            animation: loader-pulse 1.5s ease-in-out infinite, gradient-shift 3s ease infinite;
+            animation: loader-pulse 1s ease-in-out infinite, gradient-shift 2s ease infinite;
             margin-bottom: 20px;
             text-transform: uppercase;
             letter-spacing: 3px;
@@ -1536,7 +1561,7 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            animation: loader-pulse 1.5s ease-in-out infinite, gradient-shift 3s ease infinite;
+            animation: loader-pulse 1s ease-in-out infinite, gradient-shift 2s ease infinite;
             font-family: 'Noto Sans Devanagari', sans-serif;
             filter: drop-shadow(0 0 40px rgba(255, 215, 0, 0.8)) drop-shadow(0 0 30px rgba(0, 212, 255, 0.6));
         }
@@ -1559,7 +1584,17 @@
             font-size: 24px;
             font-weight: 700;
             margin-top: 20px;
-            animation: gradient-shift 2s ease infinite;
+            animation: gradient-shift 1.5s ease infinite;
+        }
+
+        /* Hide content initially for smooth transition */
+        .container {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .container.visible {
+            opacity: 1;
         }
     </style>
 </head>
@@ -1583,7 +1618,7 @@
     <!-- Fireworks -->
     <div class="fireworks" id="fireworks"></div>
 
-    <div class="container">
+    <div class="container" id="mainContainer">
         <!-- MantraSphere Branding Banner -->
         <div class="mantrasphere-banner">
             <div class="mantrasphere-content">
@@ -1598,7 +1633,7 @@
         <div class="header-section">
             <div class="logo-row">
                 <div class="logo-container">
-                    <img src="/images/ku-remov.png" alt="Nepal Flag">
+                    <img src="/images/ku-remov.png" alt="Nepal Flag" loading="lazy">
                 </div>
                 
                 <div class="center-badge">
@@ -1608,14 +1643,14 @@
                 </div>
                 
                 <div class="logo-container">
-                    <img src="/images/Untitled-1.png" alt="NKWS Logo">
+                    <img src="/images/Untitled-1.png" alt="NKWS Logo" loading="lazy">
                 </div>
             </div>
 
             <!-- Luv-Kush Image Section -->
             <div class="luv-kush-section">
                 <div class="luv-kush-container">
-                    <img src="/images/rath.jpg" alt="Luv Kush - Kushwaha Kalyan Samaj" class="luv-kush-image">
+                    <img src="/images/rath.jpg" alt="Luv Kush - Kushwaha Kalyan Samaj" class="luv-kush-image" loading="lazy">
                     <div class="luv-kush-title">लव-कुश</div>
                 </div>
             </div>
@@ -1646,40 +1681,6 @@
                     Welcomes You to This Historic Event
                 </p>
             </div>
-
-            <!-- <h1 class="welcome-heading">
-                <span class="welcome-emoji">🙏</span>
-                Welcome! स्वागत छ!
-                <span class="welcome-emoji">🎊</span>
-            </h1>
-
-            <div class="golden-divider"></div>
-
-            <div class="content-text">
-                <p><span class="company-highlight">MantraSphere Innovations</span></p>
-                <p style="margin: 12px 0;">Proudly Welcomes You to the</p>
-            </div> -->
-
-            <!-- <div class="event-highlight-box">
-                <div class="event-highlight-text">
-                    <span class="event-number">10th</span> District Annual Convocation
-                </div>
-                <div class="nepali-text">
-                    १०औं जिल्ला वार्षिक अधिवेशन
-                </div>
-            </div> -->
-
-            <!-- <div class="golden-divider"></div>
-
-            <div class="content-text">
-                <p style="margin: 15px 0;">of</p>
-                <p style="font-size: 24px; font-weight: 800; color: #DC143C; margin: 15px 0;">
-                    Nepal Kushwaha Welfare Society
-                </p>
-                <p class="nepali-text" style="color: #8B0000;">
-                    नेपाल कुशवाहा कल्याण समाज, सिराहा
-                </p>
-            </div> -->
 
             <div class="golden-divider"></div>
 
@@ -1738,20 +1739,56 @@
     </div>
 
     <script>
-        // Hide loader
-        window.addEventListener('load', function() {
+        // OPTIMIZED: Faster loader with DOMContentLoaded
+        document.addEventListener('DOMContentLoaded', function() {
+            const loader = document.getElementById('loader');
+            const container = document.getElementById('mainContainer');
+            
+            // Hide loader much faster - 300ms instead of 2000ms
             setTimeout(() => {
-                document.getElementById('loader').classList.add('hidden');
-            }, 2000);
+                loader.classList.add('hidden');
+                container.classList.add('visible');
+                
+                // Initialize effects after content is visible
+                initializeEffects();
+            }, 300);
         });
 
-        // Create sparkles with mixed colors
+        // Fallback for window load (if fonts/images take longer)
+        window.addEventListener('load', function() {
+            const loader = document.getElementById('loader');
+            const container = document.getElementById('mainContainer');
+            
+            if (!loader.classList.contains('hidden')) {
+                loader.classList.add('hidden');
+                container.classList.add('visible');
+            }
+        });
+
+        function initializeEffects() {
+            // Delay non-critical animations
+            requestAnimationFrame(() => {
+                createSparkles();
+            });
+            
+            // Further delay fireworks and confetti
+            setTimeout(() => {
+                createFireworks();
+            }, 500);
+            
+            setTimeout(() => {
+                createCelebrationConfetti();
+            }, 800);
+        }
+
+        // Create sparkles with mixed colors - OPTIMIZED: Reduced count
         function createSparkles() {
             const sparklesContainer = document.getElementById('sparkles');
-            const sparkleSymbols = ['✨', '⭐', '💫', '🌟', '✦', '❋', '✧', '◆'];
+            const sparkleSymbols = ['✨', '⭐', '💫', '🌟'];
             const colors = ['#FFD700', '#00d4ff', '#DC143C', '#FFA500'];
             
-            for (let i = 0; i < 40; i++) {
+            // Reduced from 40 to 20 for better performance
+            for (let i = 0; i < 20; i++) {
                 const sparkle = document.createElement('div');
                 sparkle.classList.add('sparkle');
                 sparkle.textContent = sparkleSymbols[Math.floor(Math.random() * sparkleSymbols.length)];
@@ -1759,29 +1796,31 @@
                 sparkle.style.left = Math.random() * 100 + '%';
                 sparkle.style.top = Math.random() * 100 + '%';
                 sparkle.style.animationDelay = Math.random() * 3 + 's';
-                sparkle.style.fontSize = (Math.random() * 25 + 15) + 'px';
+                sparkle.style.fontSize = (Math.random() * 20 + 12) + 'px';
                 sparklesContainer.appendChild(sparkle);
             }
         }
 
-        // Create fireworks with merged colors
+        // Create fireworks with merged colors - OPTIMIZED
         function createFireworks() {
             const fireworksContainer = document.getElementById('fireworks');
             const colors = ['#DC143C', '#FFD700', '#00d4ff', '#FFA500', '#0f3460'];
             
+            // Increased interval from 3s to 4s
             setInterval(() => {
                 const centerX = Math.random() * window.innerWidth;
                 const centerY = Math.random() * (window.innerHeight * 0.6);
                 
-                for (let i = 0; i < 20; i++) {
+                // Reduced from 20 to 12 particles
+                for (let i = 0; i < 12; i++) {
                     const firework = document.createElement('div');
                     firework.classList.add('firework');
                     firework.style.left = centerX + 'px';
                     firework.style.top = centerY + 'px';
                     firework.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
                     
-                    const angle = (Math.PI * 2 * i) / 20;
-                    const velocity = 50 + Math.random() * 50;
+                    const angle = (Math.PI * 2 * i) / 12;
+                    const velocity = 40 + Math.random() * 40;
                     const tx = Math.cos(angle) * velocity;
                     const ty = Math.sin(angle) * velocity;
                     
@@ -1792,32 +1831,31 @@
                     
                     setTimeout(() => firework.remove(), 2000);
                 }
-            }, 3000);
+            }, 4000);
         }
-
-        createSparkles();
-        createFireworks();
 
         // CTA Button ripple effect
         const ctaButton = document.querySelector('.cta-button');
-        ctaButton.addEventListener('click', function(e) {
-            const ripple = document.createElement('span');
-            ripple.style.position = 'absolute';
-            ripple.style.borderRadius = '50%';
-            ripple.style.background = 'radial-gradient(circle, rgba(255, 215, 0, 0.8), rgba(0, 212, 255, 0.6))';
-            ripple.style.width = '100px';
-            ripple.style.height = '100px';
-            ripple.style.marginLeft = '-50px';
-            ripple.style.marginTop = '-50px';
-            
-            const rect = this.getBoundingClientRect();
-            ripple.style.left = (e.clientX - rect.left) + 'px';
-            ripple.style.top = (e.clientY - rect.top) + 'px';
-            ripple.style.animation = 'ripple 1s ease-out';
-            
-            this.appendChild(ripple);
-            setTimeout(() => ripple.remove(), 1000);
-        });
+        if (ctaButton) {
+            ctaButton.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                ripple.style.position = 'absolute';
+                ripple.style.borderRadius = '50%';
+                ripple.style.background = 'radial-gradient(circle, rgba(255, 215, 0, 0.8), rgba(0, 212, 255, 0.6))';
+                ripple.style.width = '100px';
+                ripple.style.height = '100px';
+                ripple.style.marginLeft = '-50px';
+                ripple.style.marginTop = '-50px';
+                
+                const rect = this.getBoundingClientRect();
+                ripple.style.left = (e.clientX - rect.left) + 'px';
+                ripple.style.top = (e.clientY - rect.top) + 'px';
+                ripple.style.animation = 'ripple 0.6s ease-out';
+                
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        }
 
         // Ripple animation
         const style = document.createElement('style');
@@ -1835,7 +1873,7 @@
         `;
         document.head.appendChild(style);
 
-        // Intersection Observer
+        // Intersection Observer - Lazy loading animations
         const observer = new IntersectionObserver(function(entries) {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
@@ -1849,42 +1887,40 @@
             observer.observe(el);
         });
 
-        // Confetti celebration with merged colors
+        // Confetti celebration - OPTIMIZED: Reduced count and delayed
         function createCelebrationConfetti() {
             const colors = ['#DC143C', '#FFD700', '#00d4ff', '#FFA500', '#0f3460'];
-            const shapes = ['●', '■', '▲', '★', '♦', '◆', '✦'];
+            const shapes = ['●', '■', '▲', '★'];
             
-            for (let i = 0; i < 70; i++) {
+            // Reduced from 70 to 30
+            for (let i = 0; i < 30; i++) {
                 setTimeout(() => {
                     const confetti = document.createElement('div');
                     confetti.textContent = shapes[Math.floor(Math.random() * shapes.length)];
                     confetti.style.position = 'fixed';
-                    confetti.style.fontSize = (Math.random() * 30 + 15) + 'px';
+                    confetti.style.fontSize = (Math.random() * 20 + 10) + 'px';
                     confetti.style.color = colors[Math.floor(Math.random() * colors.length)];
                     confetti.style.left = Math.random() * 100 + '%';
-                    confetti.style.top = '-50px';
+                    confetti.style.top = '-30px';
                     confetti.style.zIndex = '9997';
                     confetti.style.pointerEvents = 'none';
-                    confetti.style.textShadow = `0 0 10px ${colors[Math.floor(Math.random() * colors.length)]}`;
                     
                     document.body.appendChild(confetti);
                     
-                    const duration = Math.random() * 3 + 3;
-                    const rotation = Math.random() * 720;
-                    const drift = (Math.random() - 0.5) * 400;
+                    const duration = Math.random() * 2 + 2;
+                    const rotation = Math.random() * 360;
+                    const drift = (Math.random() - 0.5) * 200;
                     
                     confetti.animate([
                         { transform: 'translateY(0) rotate(0deg) translateX(0)', opacity: 1 },
-                        { transform: `translateY(${window.innerHeight + 100}px) rotate(${rotation}deg) translateX(${drift}px)`, opacity: 0 }
+                        { transform: `translateY(${window.innerHeight + 50}px) rotate(${rotation}deg) translateX(${drift}px)`, opacity: 0 }
                     ], {
                         duration: duration * 1000,
                         easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
                     }).onfinish = () => confetti.remove();
-                }, i * 100);
+                }, i * 80);
             }
         }
-
-        setTimeout(createCelebrationConfetti, 2200);
     </script>
 </body>
 </html>
