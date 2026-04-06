@@ -1,0 +1,1890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MantraSphere Innovations - 10th District Annual Convocation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #8B0000 0%, #DC143C 20%, #0f3460 40%, #1a1a2e 60%, #DC143C 80%, #FFD700 100%);
+            background-size: 400% 400%;
+            animation: festiveGradient 20s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        @keyframes festiveGradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Decorative Curtain Effect - REFINED */
+        .curtain-left, .curtain-right {
+            position: fixed;
+            top: 0;
+            width: 60px;
+            height: 100%;
+            background: linear-gradient(to bottom, 
+                rgba(139, 0, 0, 0.3) 0%, 
+                rgba(220, 20, 60, 0.3) 10%, 
+                rgba(15, 52, 96, 0.3) 20%,
+                rgba(220, 20, 60, 0.3) 30%, 
+                rgba(139, 0, 0, 0.3) 40%, 
+                rgba(15, 52, 96, 0.3) 50%, 
+                rgba(139, 0, 0, 0.3) 60%, 
+                rgba(220, 20, 60, 0.3) 70%, 
+                rgba(15, 52, 96, 0.3) 80%,
+                rgba(220, 20, 60, 0.3) 90%, 
+                rgba(139, 0, 0, 0.3) 100%);
+            z-index: 0;
+            opacity: 0.5;
+            box-shadow: inset 0 0 20px rgba(255, 215, 0, 0.2);
+        }
+
+        .curtain-left {
+            left: 0;
+            border-right: 2px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .curtain-right {
+            right: 0;
+            border-left: 2px solid rgba(0, 212, 255, 0.3);
+        }
+
+        /* Sparkle Effects */
+        .sparkles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .sparkle {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0;
+            animation: sparkle-animation 3s infinite;
+        }
+
+        @keyframes sparkle-animation {
+            0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1.5) rotate(180deg); }
+        }
+
+        /* Firework Particles */
+        .fireworks {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            animation: firework-burst 2s ease-out infinite;
+        }
+
+        @keyframes firework-burst {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(0);
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* MantraSphere Branding Banner - FANCY */
+        .mantrasphere-banner {
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.95) 0%, rgba(15, 52, 96, 0.95) 50%, rgba(139, 0, 0, 0.95) 100%);
+            border-radius: 30px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.6),
+                0 0 40px rgba(255, 215, 0, 0.15),
+                0 0 30px rgba(0, 212, 255, 0.15),
+                inset 0 0 50px rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            animation: slideDown 1s ease-out;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .mantrasphere-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, 
+                rgba(0, 212, 255, 0.1) 0%, 
+                transparent 30%,
+                rgba(255, 215, 0, 0.1) 60%,
+                transparent 100%);
+            animation: rotate-glow 8s linear infinite;
+        }
+
+        @keyframes rotate-glow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .mantrasphere-banner::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.2), transparent);
+            animation: shimmer-slide 3s infinite;
+        }
+
+        @keyframes shimmer-slide {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .mantrasphere-content {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .mantrasphere-logo-text {
+            font-size: 48px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #00d4ff 0%, #FFD700 25%, #ffffff 50%, #FFD700 75%, #00d4ff 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            animation: gradient-shift 4s ease infinite, logo-pulse 3s ease-in-out infinite;
+            letter-spacing: 4px;
+            filter: drop-shadow(0 0 30px rgba(0, 212, 255, 0.5)) drop-shadow(0 0 20px rgba(255, 215, 0, 0.3));
+            text-transform: uppercase;
+        }
+
+        @keyframes gradient-shift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes logo-pulse {
+            0%, 100% { 
+                transform: scale(1);
+                filter: drop-shadow(0 0 30px rgba(0, 212, 255, 0.5)) drop-shadow(0 0 20px rgba(255, 215, 0, 0.3));
+            }
+            50% { 
+                transform: scale(1.05);
+                filter: drop-shadow(0 0 50px rgba(0, 212, 255, 0.8)) drop-shadow(0 0 40px rgba(255, 215, 0, 0.6));
+            }
+        }
+
+        .mantrasphere-tagline {
+            font-size: 18px;
+            background: linear-gradient(90deg, #00d4ff, #FFD700, #00d4ff);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 600;
+            margin-bottom: 15px;
+            animation: gradient-shift 3s ease infinite;
+            letter-spacing: 2px;
+        }
+
+        .mantrasphere-welcome {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 25%, #DC143C 50%, #FFA500 75%, #FFD700 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-top: 15px;
+            animation: gradient-shift 3s ease infinite, welcome-glow 2s ease-in-out infinite;
+        }
+
+        @keyframes welcome-glow {
+            0%, 100% {
+                filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.8));
+            }
+            50% {
+                filter: drop-shadow(0 0 40px rgba(255, 215, 0, 1));
+            }
+        }
+
+        .mantrasphere-subtitle {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.9);
+            margin-top: 10px;
+            font-weight: 500;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Premium Header - FANCY */
+        .header-section {
+            background: linear-gradient(135deg, rgba(220, 20, 60, 0.95) 0%, rgba(139, 0, 0, 0.95) 50%, rgba(15, 52, 96, 0.95) 100%);
+            border-radius: 35px;
+            padding: 35px;
+            margin-bottom: 30px;
+            box-shadow: 
+                0 25px 70px rgba(0, 0, 0, 0.6),
+                0 0 50px rgba(255, 215, 0, 0.2),
+                0 0 40px rgba(0, 212, 255, 0.15),
+                inset 0 0 60px rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            animation: slideDown 1.2s ease-out 0.3s both;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-section::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #FFD700, #00d4ff, #DC143C, #FFD700);
+            background-size: 400% 400%;
+            border-radius: 35px;
+            z-index: -1;
+            opacity: 0.5;
+            animation: border-glow 4s ease infinite;
+            filter: blur(10px);
+        }
+
+        @keyframes border-glow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .header-section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            animation: shimmer-slide 3s infinite;
+        }
+
+        /* Logo Row */
+        .logo-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-container {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 
+                0 15px 50px rgba(0, 0, 0, 0.4),
+                0 0 30px rgba(255, 215, 0, 0.4),
+                0 0 20px rgba(0, 212, 255, 0.3),
+                inset 0 0 20px rgba(255, 255, 255, 0.5);
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+            border: 3px solid rgba(255, 215, 0, 0.6);
+        }
+
+        .logo-container::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #FFD700, #00d4ff, #DC143C, #FFD700);
+            background-size: 400% 400%;
+            z-index: -1;
+            opacity: 0.6;
+            animation: border-glow 4s ease infinite;
+            filter: blur(5px);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .logo-container:hover {
+            transform: scale(1.2) rotate(360deg);
+            box-shadow: 
+                0 25px 70px rgba(0, 0, 0, 0.5),
+                0 0 50px rgba(255, 215, 0, 0.6),
+                0 0 40px rgba(0, 212, 255, 0.5);
+        }
+
+        .logo-container img {
+            width: 75%;
+            height: 75%;
+            object-fit: contain;
+        }
+
+        .center-badge {
+            text-align: center;
+            flex: 1;
+            padding: 0 20px;
+        }
+
+        .badge-number {
+            font-size: 80px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 25%, #00d4ff 50%, #FFA500 75%, #FFD700 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 10px 30px rgba(255, 215, 0, 0.5)) drop-shadow(0 5px 20px rgba(0, 212, 255, 0.3));
+            animation: pulse-badge 2s ease-in-out infinite, gradient-shift 4s ease infinite;
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            position: relative;
+        }
+
+        @keyframes pulse-badge {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .badge-suffix {
+            font-size: 40px;
+            vertical-align: super;
+        }
+
+        /* Luv-Kush Image Section - NEW */
+        .luv-kush-section {
+            text-align: center;
+            margin: 25px 0;
+            position: relative;
+            z-index: 1;
+            animation: fadeInScale 1.5s ease-out;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .luv-kush-container {
+            display: inline-block;
+            position: relative;
+            padding: 15px;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2) 0%, rgba(0, 212, 255, 0.2) 100%);
+            border-radius: 30px;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.4),
+                0 0 40px rgba(255, 215, 0, 0.3),
+                inset 0 0 40px rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 215, 0, 0.5);
+            overflow: hidden;
+        }
+
+        .luv-kush-container::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #FFD700, #00d4ff, #DC143C, #FFD700);
+            background-size: 400% 400%;
+            border-radius: 30px;
+            z-index: -1;
+            opacity: 0.5;
+            animation: border-glow 4s ease infinite;
+            filter: blur(10px);
+        }
+
+        .luv-kush-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer-slide 3s infinite;
+        }
+
+        .luv-kush-image {
+            max-width: 300px;
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            display: block;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .luv-kush-container:hover .luv-kush-image {
+            transform: scale(1.05);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .luv-kush-title {
+            margin-top: 15px;
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #DC143C 0%, #FFD700 50%, #DC143C 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-shift 3s ease infinite;
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            filter: drop-shadow(0 3px 10px rgba(220, 20, 60, 0.3));
+        }
+
+        /* Main Title Section */
+        .title-section {
+            text-align: center;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .main-title-nepali {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            font-size: 36px;
+            font-weight: 800;
+            color: #fff;
+            text-shadow: 
+                0 0 20px rgba(255, 215, 0, 0.8),
+                0 0 30px rgba(0, 212, 255, 0.6),
+                0 5px 20px rgba(0, 0, 0, 0.5);
+            margin-bottom: 15px;
+            animation: neon-glow 2s ease-in-out infinite;
+        }
+
+        @keyframes neon-glow {
+            0%, 100% {
+                text-shadow: 
+                    0 0 20px rgba(255, 215, 0, 0.8),
+                    0 0 30px rgba(0, 212, 255, 0.6),
+                    0 5px 20px rgba(0, 0, 0, 0.5);
+            }
+            50% {
+                text-shadow: 
+                    0 0 40px rgba(255, 215, 0, 1),
+                    0 0 50px rgba(0, 212, 255, 0.9),
+                    0 5px 20px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        .event-title-nepali {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            font-size: 42px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 25%, #00d4ff 50%, #FFA500 75%, #FFD700 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 5px 20px rgba(255, 215, 0, 0.5)) drop-shadow(0 3px 15px rgba(0, 212, 255, 0.4));
+            margin: 15px 0;
+            animation: title-shimmer 3s ease-in-out infinite, gradient-shift 4s ease infinite;
+        }
+
+        @keyframes title-shimmer {
+            0%, 100% { 
+                filter: drop-shadow(0 5px 20px rgba(255, 215, 0, 0.5)) drop-shadow(0 3px 15px rgba(0, 212, 255, 0.4));
+            }
+            50% { 
+                filter: drop-shadow(0 5px 35px rgba(255, 215, 0, 0.8)) drop-shadow(0 5px 30px rgba(0, 212, 255, 0.7));
+            }
+        }
+
+        .organizer-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(220, 20, 60, 0.9) 0%, rgba(139, 0, 0, 0.9) 50%, rgba(15, 52, 96, 0.9) 100%);
+            color: #FFD700;
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 18px;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 215, 0, 0.5);
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.4),
+                0 0 20px rgba(255, 215, 0, 0.3),
+                inset 0 0 20px rgba(255, 255, 255, 0.1);
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .organizer-badge::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.3) 0%, transparent 70%);
+            animation: pulse-bg 3s ease-in-out infinite;
+        }
+
+        /* Main Content Card - FANCY */
+        .main-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.95) 100%);
+            border-radius: 40px;
+            padding: 50px 35px;
+            margin: 30px 0;
+            box-shadow: 
+                0 30px 80px rgba(0, 0, 0, 0.5),
+                0 0 60px rgba(255, 215, 0, 0.15),
+                0 0 50px rgba(0, 212, 255, 0.15),
+                inset 0 0 80px rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            animation: fadeInUp 1.2s ease-out 0.6s both;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .main-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #FFD700, #00d4ff, #DC143C, #FFD700);
+            background-size: 400% 400%;
+            border-radius: 40px;
+            z-index: -1;
+            opacity: 0.3;
+            animation: border-glow 5s ease infinite;
+            filter: blur(15px);
+        }
+
+        /* Decorative Corner Elements - FANCY */
+        .corner-decoration {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            opacity: 0.15;
+            border-radius: 20px;
+        }
+
+        .corner-decoration::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: inherit;
+            filter: blur(10px);
+        }
+
+        .corner-decoration.top-left {
+            top: 0;
+            left: 0;
+            background: radial-gradient(circle at top left, #DC143C 0%, #00d4ff 100%);
+            border-radius: 40px 0 0 0;
+        }
+
+        .corner-decoration.top-right {
+            top: 0;
+            right: 0;
+            background: radial-gradient(circle at top right, #FFD700 0%, #0f3460 100%);
+            border-radius: 0 40px 0 0;
+        }
+
+        .corner-decoration.bottom-left {
+            bottom: 0;
+            left: 0;
+            background: radial-gradient(circle at bottom left, #00d4ff 0%, #FFD700 100%);
+            border-radius: 0 0 0 40px;
+        }
+
+        .corner-decoration.bottom-right {
+            bottom: 0;
+            right: 0;
+            background: radial-gradient(circle at bottom right, #DC143C 0%, #00d4ff 100%);
+            border-radius: 0 0 40px 0;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(80px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* MantraSphere Card Header - FANCY */
+        .mantrasphere-card-header {
+            background: linear-gradient(135deg, rgba(15, 52, 96, 0.95) 0%, rgba(26, 26, 46, 0.95) 50%, rgba(139, 0, 0, 0.95) 100%);
+            padding: 35px;
+            border-radius: 30px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(0, 212, 255, 0.4);
+            box-shadow: 
+                0 20px 50px rgba(0, 0, 0, 0.4),
+                0 0 40px rgba(0, 212, 255, 0.2),
+                0 0 30px rgba(255, 215, 0, 0.15),
+                inset 0 0 60px rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mantrasphere-card-header::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.15) 0%, rgba(255, 215, 0, 0.1) 50%, transparent 70%);
+            animation: pulse-bg 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse-bg {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+
+        .mantrasphere-card-header::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #00d4ff, #FFD700, #00d4ff);
+            background-size: 400% 400%;
+            border-radius: 30px;
+            z-index: -1;
+            opacity: 0.4;
+            animation: border-glow 4s ease infinite;
+            filter: blur(10px);
+        }
+
+        .mantrasphere-main-title {
+            font-size: 42px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #00d4ff 0%, #ffffff 25%, #FFD700 50%, #ffffff 75%, #00d4ff 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 5px 25px rgba(0, 212, 255, 0.5)) drop-shadow(0 3px 20px rgba(255, 215, 0, 0.4));
+            animation: main-title-glow 2s ease-in-out infinite, gradient-shift 4s ease infinite;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes main-title-glow {
+            0%, 100% {
+                filter: drop-shadow(0 5px 25px rgba(0, 212, 255, 0.5)) drop-shadow(0 3px 20px rgba(255, 215, 0, 0.4));
+            }
+            50% {
+                filter: drop-shadow(0 5px 50px rgba(0, 212, 255, 0.9)) drop-shadow(0 5px 40px rgba(255, 215, 0, 0.7));
+            }
+        }
+
+        .mantrasphere-welcome-text {
+            font-size: 24px;
+            background: linear-gradient(90deg, #FFD700, #FFA500, #DC143C, #FFA500, #FFD700);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+            animation: gradient-shift 3s ease infinite;
+            filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.6));
+        }
+
+        .welcome-heading {
+            font-size: 34px;
+            background: linear-gradient(135deg, #DC143C 0%, #8B0000 50%, #0f3460 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            margin: 25px 0;
+            font-weight: 900;
+            filter: drop-shadow(0 3px 10px rgba(220, 20, 60, 0.3)) drop-shadow(0 2px 8px rgba(15, 52, 96, 0.2));
+        }
+
+        .welcome-emoji {
+            font-size: 50px;
+            display: inline-block;
+            animation: rotate-emoji 3s ease-in-out infinite;
+        }
+
+        @keyframes rotate-emoji {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(10deg); }
+        }
+
+        .content-text {
+            font-size: 19px;
+            line-height: 2;
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .company-highlight {
+            font-weight: 900;
+            font-size: 24px;
+            background: linear-gradient(135deg, #00d4ff 0%, #0099ff 25%, #FFD700 50%, #0099ff 75%, #00d4ff 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 2px 10px rgba(0, 212, 255, 0.4)) drop-shadow(0 2px 8px rgba(255, 215, 0, 0.3));
+            animation: gradient-shift 4s ease infinite;
+        }
+
+        .event-highlight-box {
+            background: linear-gradient(135deg, rgba(220, 20, 60, 0.95) 0%, rgba(139, 0, 0, 0.95) 50%, rgba(15, 52, 96, 0.95) 100%);
+            color: #fff;
+            padding: 30px;
+            border-radius: 30px;
+            margin: 25px 0;
+            box-shadow: 
+                0 20px 50px rgba(0, 0, 0, 0.4),
+                0 0 40px rgba(255, 215, 0, 0.2),
+                inset 0 0 50px rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .event-highlight-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.2) 0%, rgba(0, 212, 255, 0.1) 50%, transparent 70%);
+            animation: rotate-gradient 10s linear infinite;
+        }
+
+        @keyframes rotate-gradient {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .event-highlight-box::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #FFD700, #00d4ff, #FFD700);
+            background-size: 400% 400%;
+            border-radius: 30px;
+            z-index: -1;
+            opacity: 0.4;
+            animation: border-glow 4s ease infinite;
+            filter: blur(10px);
+        }
+
+        .event-highlight-text {
+            font-size: 26px;
+            font-weight: 800;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 3px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .event-number {
+            font-size: 48px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 25%, #00d4ff 50%, #FFA500 75%, #FFD700 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: inline-block;
+            filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.8)) drop-shadow(0 0 20px rgba(0, 212, 255, 0.5));
+            animation: gradient-shift 4s ease infinite;
+        }
+
+        .nepali-text {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            font-size: 22px;
+            background: linear-gradient(90deg, #FFD700, #00d4ff, #FFD700);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 15px 0;
+            font-weight: 700;
+            animation: gradient-shift 3s ease infinite;
+        }
+
+        .golden-divider {
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #FFD700, #00d4ff, #FFD700, transparent);
+            margin: 30px auto;
+            border-radius: 10px;
+            max-width: 250px;
+            box-shadow: 
+                0 0 25px rgba(255, 215, 0, 0.6), 
+                0 0 20px rgba(0, 212, 255, 0.4);
+            animation: divider-glow 2s ease-in-out infinite;
+            position: relative;
+        }
+
+        .golden-divider::before,
+        .golden-divider::after {
+            content: '◆';
+            position: absolute;
+            top: -8px;
+            font-size: 18px;
+            color: #FFD700;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+        }
+
+        .golden-divider::before {
+            left: -25px;
+        }
+
+        .golden-divider::after {
+            right: -25px;
+        }
+
+        @keyframes divider-glow {
+            0%, 100% {
+                box-shadow: 0 0 25px rgba(255, 215, 0, 0.6), 0 0 20px rgba(0, 212, 255, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 50px rgba(255, 215, 0, 0.9), 0 0 40px rgba(0, 212, 255, 0.7);
+            }
+        }
+
+        /* Info Box - FANCY */
+        .info-box {
+            background: linear-gradient(135deg, 
+                rgba(15, 52, 96, 0.08) 0%, 
+                rgba(220, 20, 60, 0.05) 50%, 
+                rgba(0, 212, 255, 0.08) 100%);
+            border-radius: 25px;
+            padding: 30px;
+            margin: 25px 0;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            box-shadow: 
+                0 15px 40px rgba(0, 0, 0, 0.15),
+                0 0 30px rgba(0, 212, 255, 0.1),
+                inset 0 0 40px rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-box::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #00d4ff, #FFD700, #DC143C, #00d4ff);
+            background-size: 400% 400%;
+            border-radius: 25px;
+            z-index: -1;
+            opacity: 0.2;
+            animation: border-glow 5s ease infinite;
+            filter: blur(8px);
+        }
+
+        .info-box p {
+            color: #2c3e50;
+            font-size: 17px;
+            line-height: 2;
+            margin: 12px 0;
+            font-weight: 500;
+        }
+
+        .info-box i {
+            background: linear-gradient(135deg, #00d4ff, #FFD700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-right: 12px;
+            font-size: 20px;
+            filter: drop-shadow(0 2px 5px rgba(0, 212, 255, 0.3));
+        }
+
+        .info-box .company-highlight {
+            font-size: 21px;
+        }
+
+        /* Premium CTA Button - FANCY */
+        .cta-button {
+            display: block;
+            width: 100%;
+            max-width: 380px;
+            margin: 40px auto;
+            padding: 25px 50px;
+            background: linear-gradient(135deg, rgba(220, 20, 60, 0.95) 0%, rgba(139, 0, 0, 0.95) 30%, rgba(15, 52, 96, 0.95) 70%, rgba(26, 26, 46, 0.95) 100%);
+            color: #FFD700;
+            text-decoration: none;
+            border-radius: 60px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: 800;
+            box-shadow: 
+                0 25px 60px rgba(0, 0, 0, 0.5),
+                0 0 50px rgba(255, 215, 0, 0.3),
+                0 0 40px rgba(0, 212, 255, 0.2),
+                inset 0 0 40px rgba(255, 255, 255, 0.1);
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 215, 0, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #FFD700, #00d4ff, #FFD700);
+            background-size: 400% 400%;
+            border-radius: 60px;
+            z-index: -1;
+            opacity: 0.6;
+            animation: border-glow 4s ease infinite;
+            filter: blur(10px);
+        }
+
+        .cta-button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.4), rgba(0, 212, 255, 0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .cta-button:hover::after {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-15px) scale(1.08);
+            box-shadow: 
+                0 35px 80px rgba(0, 0, 0, 0.7),
+                0 0 70px rgba(255, 215, 0, 0.5),
+                0 0 60px rgba(0, 212, 255, 0.4),
+                inset 0 0 60px rgba(255, 255, 255, 0.2);
+        }
+
+        .cta-button i {
+            margin-left: 15px;
+            animation: arrow-pulse 1.5s infinite;
+        }
+
+        @keyframes arrow-pulse {
+            0%, 100% {
+                transform: translateX(0);
+            }
+            50% {
+                transform: translateX(15px);
+            }
+        }
+
+        /* Social Media Section - FANCY - UPDATED WITH WHATSAPP */
+        .social-section {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.98) 100%);
+            border-radius: 35px;
+            padding: 40px;
+            margin: 30px 0;
+            animation: fadeInUp 1.2s ease-out 0.9s both;
+            box-shadow: 
+                0 25px 70px rgba(0, 0, 0, 0.3),
+                0 0 50px rgba(255, 215, 0, 0.15),
+                inset 0 0 60px rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-section::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #FFD700, #00d4ff, #DC143C, #FFD700);
+            background-size: 400% 400%;
+            border-radius: 35px;
+            z-index: -1;
+            opacity: 0.3;
+            animation: border-glow 5s ease infinite;
+            filter: blur(15px);
+        }
+
+        .social-heading {
+            text-align: center;
+            font-size: 26px;
+            background: linear-gradient(135deg, #DC143C 0%, #0f3460 50%, #DC143C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 30px;
+            font-weight: 800;
+            font-family: 'Noto Sans Devanagari', sans-serif;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            width: 90px;
+            height: 90px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: white;
+            font-size: 40px;
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            box-shadow: 
+                0 20px 50px rgba(0, 0, 0, 0.4),
+                0 0 30px rgba(255, 215, 0, 0.2);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            overflow: hidden;
+        }
+
+        .social-link::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #FFD700, #00d4ff, #FFD700);
+            background-size: 400% 400%;
+            border-radius: 30px;
+            z-index: -1;
+            opacity: 0.5;
+            animation: border-glow 4s ease infinite;
+            filter: blur(8px);
+        }
+
+        .social-link::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.3) 0%, rgba(0, 212, 255, 0.2) 50%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .social-link:hover::after {
+            opacity: 1;
+            animation: pulse-social 1s infinite;
+        }
+
+        @keyframes pulse-social {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .facebook {
+            background: linear-gradient(135deg, #1877f2 0%, #0d5dbf 100%);
+        }
+
+        .instagram {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+        }
+
+        .whatsapp {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+        }
+
+        .social-link:hover {
+            transform: translateY(-25px) scale(1.25) rotate(10deg);
+            box-shadow: 
+                0 30px 70px rgba(0, 0, 0, 0.6),
+                0 0 50px rgba(255, 215, 0, 0.4);
+        }
+
+        /* Footer - FANCY */
+        .footer {
+            text-align: center;
+            padding: 40px 30px;
+            margin-top: 30px;
+            background: linear-gradient(135deg, 
+                rgba(220, 20, 60, 0.95) 0%, 
+                rgba(139, 0, 0, 0.95) 50%, 
+                rgba(15, 52, 96, 0.95) 100%);
+            border-radius: 35px;
+            animation: fadeInUp 1.2s ease-out 1.2s both;
+            box-shadow: 
+                0 25px 70px rgba(0, 0, 0, 0.5),
+                0 0 50px rgba(255, 215, 0, 0.2),
+                inset 0 0 60px rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #FFD700, #00d4ff, #FFD700);
+            background-size: 400% 400%;
+            border-radius: 35px;
+            z-index: -1;
+            opacity: 0.4;
+            animation: border-glow 5s ease infinite;
+            filter: blur(15px);
+        }
+
+        .footer-icon {
+            font-size: 45px;
+            margin: 15px 0;
+            display: inline-block;
+            animation: spin-icon 5s linear infinite;
+            filter: drop-shadow(0 5px 20px rgba(255, 215, 0, 0.8)) drop-shadow(0 3px 15px rgba(0, 212, 255, 0.5));
+        }
+
+        @keyframes spin-icon {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .footer-text {
+            background: linear-gradient(90deg, #FFD700, #ffffff, #00d4ff, #ffffff, #FFD700);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 18px;
+            margin: 12px 0;
+            font-weight: 600;
+            animation: gradient-shift 4s ease infinite;
+        }
+
+        .footer-nepali {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .mantrasphere-logo-text {
+                font-size: 36px;
+                letter-spacing: 2px;
+            }
+
+            .mantrasphere-welcome {
+                font-size: 22px;
+            }
+
+            .mantrasphere-main-title {
+                font-size: 32px;
+            }
+
+            .logo-container {
+                width: 90px;
+                height: 90px;
+            }
+
+            .badge-number {
+                font-size: 60px;
+            }
+
+            .badge-suffix {
+                font-size: 30px;
+            }
+
+            .main-title-nepali {
+                font-size: 26px;
+            }
+
+            .event-title-nepali {
+                font-size: 32px;
+            }
+
+            .welcome-heading {
+                font-size: 26px;
+            }
+
+            .welcome-emoji {
+                font-size: 40px;
+            }
+
+            .content-text {
+                font-size: 16px;
+            }
+
+            .company-highlight {
+                font-size: 20px;
+            }
+
+            .event-highlight-text {
+                font-size: 22px;
+            }
+
+            .event-number {
+                font-size: 36px;
+            }
+
+            .social-link {
+                width: 75px;
+                height: 75px;
+                font-size: 34px;
+            }
+
+            .social-links {
+                gap: 30px;
+            }
+
+            .cta-button {
+                font-size: 18px;
+                padding: 20px 40px;
+                letter-spacing: 2px;
+            }
+
+            .main-card {
+                padding: 35px 25px;
+            }
+
+            .curtain-left, .curtain-right {
+                width: 40px;
+            }
+
+            .luv-kush-image {
+                max-width: 250px;
+            }
+
+            .luv-kush-title {
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .mantrasphere-logo-text {
+                font-size: 28px;
+                letter-spacing: 1px;
+            }
+
+            .mantrasphere-tagline {
+                font-size: 14px;
+                letter-spacing: 1px;
+            }
+
+            .mantrasphere-welcome {
+                font-size: 18px;
+            }
+
+            .mantrasphere-main-title {
+                font-size: 26px;
+            }
+
+            .logo-container {
+                width: 70px;
+                height: 70px;
+            }
+
+            .badge-number {
+                font-size: 50px;
+            }
+
+            .badge-suffix {
+                font-size: 25px;
+            }
+
+            .center-badge {
+                padding: 0 10px;
+            }
+
+            .main-title-nepali {
+                font-size: 22px;
+            }
+
+            .event-title-nepali {
+                font-size: 26px;
+            }
+
+            .organizer-badge {
+                font-size: 15px;
+                padding: 10px 25px;
+            }
+
+            .welcome-heading {
+                font-size: 22px;
+            }
+
+            .welcome-emoji {
+                font-size: 35px;
+            }
+
+            .content-text {
+                font-size: 14px;
+            }
+
+            .company-highlight {
+                font-size: 18px;
+            }
+
+            .event-highlight-text {
+                font-size: 19px;
+            }
+
+            .event-number {
+                font-size: 32px;
+            }
+
+            .nepali-text {
+                font-size: 18px;
+            }
+
+            .cta-button {
+                font-size: 16px;
+                padding: 18px 35px;
+                max-width: 320px;
+                letter-spacing: 2px;
+            }
+
+            .social-link {
+                width: 65px;
+                height: 65px;
+                font-size: 28px;
+                border-radius: 20px;
+            }
+
+            .social-links {
+                gap: 25px;
+            }
+
+            .header-section {
+                padding: 25px 20px;
+            }
+
+            .main-card {
+                padding: 30px 20px;
+            }
+
+            .curtain-left, .curtain-right {
+                width: 30px;
+            }
+
+            .mantrasphere-banner {
+                padding: 25px 20px;
+            }
+
+            .mantrasphere-card-header {
+                padding: 25px 20px;
+            }
+
+            .corner-decoration {
+                width: 80px;
+                height: 80px;
+            }
+
+            .luv-kush-image {
+                max-width: 200px;
+            }
+
+            .luv-kush-title {
+                font-size: 18px;
+            }
+
+            .luv-kush-container {
+                padding: 10px;
+            }
+        }
+
+        /* Loading Screen - FANCY */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 50%, #8B0000 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s, visibility 0.8s;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-content {
+            text-align: center;
+        }
+
+        .loader-logo {
+            font-size: 60px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #00d4ff 0%, #ffffff 25%, #FFD700 50%, #ffffff 75%, #00d4ff 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: loader-pulse 1.5s ease-in-out infinite, gradient-shift 3s ease infinite;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .loader-number {
+            font-size: 80px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 25%, #00d4ff 50%, #FFA500 75%, #FFD700 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: loader-pulse 1.5s ease-in-out infinite, gradient-shift 3s ease infinite;
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            filter: drop-shadow(0 0 40px rgba(255, 215, 0, 0.8)) drop-shadow(0 0 30px rgba(0, 212, 255, 0.6));
+        }
+
+        @keyframes loader-pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .loader-text {
+            background: linear-gradient(90deg, #00d4ff, #FFD700, #00d4ff);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 24px;
+            font-weight: 700;
+            margin-top: 20px;
+            animation: gradient-shift 2s ease infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-logo">MantraSphere</div>
+            <div class="loader-number">१०</div>
+            <div class="loader-text">Loading...</div>
+        </div>
+    </div>
+
+    <!-- Decorative Curtains -->
+    <div class="curtain-left"></div>
+    <div class="curtain-right"></div>
+
+    <!-- Sparkles -->
+    <div class="sparkles" id="sparkles"></div>
+
+    <!-- Fireworks -->
+    <div class="fireworks" id="fireworks"></div>
+
+    <div class="container">
+        <!-- MantraSphere Branding Banner -->
+        <div class="mantrasphere-banner">
+            <div class="mantrasphere-content">
+                <div class="mantrasphere-logo-text">MantraSphere Innovations</div>
+                <div class="mantrasphere-tagline">Innovation • Technology • Excellence</div>
+                <div class="mantrasphere-welcome">🎉 Welcomes You To 🎉</div>
+                <div class="mantrasphere-subtitle">10th District Convention of Nepal Kushwaha Welfare Society, Siraha</div>
+            </div>
+        </div>
+
+        <!-- Header Section -->
+        <div class="header-section">
+            <div class="logo-row">
+                <div class="logo-container">
+                    <img src="/images/ku-remov.png" alt="Nepal Flag">
+                </div>
+                
+                <div class="center-badge">
+                    <div class="badge-number">
+                        १०<span class="badge-suffix">औं</span>
+                    </div>
+                </div>
+                
+                <div class="logo-container">
+                    <img src="/images/Untitled-1.png" alt="NKWS Logo">
+                </div>
+            </div>
+
+            <!-- Luv-Kush Image Section -->
+            <div class="luv-kush-section">
+                <div class="luv-kush-container">
+                    <img src="/images/rath.jpg" alt="Luv Kush - Kushwaha Kalyan Samaj" class="luv-kush-image">
+                    <div class="luv-kush-title">लव-कुश</div>
+                </div>
+            </div>
+
+            <div class="title-section">
+                <h1 class="event-title-nepali">जिल्ला अधिवेशन-२०८२</h1>
+                <h2 class="main-title-nepali">संगठित कुशवाहा, समृद्ध समाज</h2>
+                <h3 class="main-title-nepali">नेपाल कुशवाहा कल्याण समाज, सिरहा</h3>
+                <div class="organizer-badge">आयोजक</div>
+                <h4 class="main-title-nepali">नेपाल कुशवाहा कल्याण समाज</h4>
+                <h4 class="main-title-nepali">जिल्ला अधिवेशन तयारी कार्य समिति, सिरहा</h4>
+            </div>
+        </div>
+
+        <!-- Main Content Card -->
+        <div class="main-card">
+            <div class="corner-decoration top-left"></div>
+            <div class="corner-decoration top-right"></div>
+            <div class="corner-decoration bottom-left"></div>
+            <div class="corner-decoration bottom-right"></div>
+
+            <!-- MantraSphere Highlight Header -->
+            <div class="mantrasphere-card-header">
+                <h1 class="mantrasphere-main-title">
+                    MantraSphere Innovations
+                </h1>
+                <p class="mantrasphere-welcome-text">
+                    Welcomes You to This Historic Event
+                </p>
+            </div>
+
+            <!-- <h1 class="welcome-heading">
+                <span class="welcome-emoji">🙏</span>
+                Welcome! स्वागत छ!
+                <span class="welcome-emoji">🎊</span>
+            </h1>
+
+            <div class="golden-divider"></div>
+
+            <div class="content-text">
+                <p><span class="company-highlight">MantraSphere Innovations</span></p>
+                <p style="margin: 12px 0;">Proudly Welcomes You to the</p>
+            </div> -->
+
+            <!-- <div class="event-highlight-box">
+                <div class="event-highlight-text">
+                    <span class="event-number">10th</span> District Annual Convocation
+                </div>
+                <div class="nepali-text">
+                    १०औं जिल्ला वार्षिक अधिवेशन
+                </div>
+            </div> -->
+
+            <!-- <div class="golden-divider"></div>
+
+            <div class="content-text">
+                <p style="margin: 15px 0;">of</p>
+                <p style="font-size: 24px; font-weight: 800; color: #DC143C; margin: 15px 0;">
+                    Nepal Kushwaha Welfare Society
+                </p>
+                <p class="nepali-text" style="color: #8B0000;">
+                    नेपाल कुशवाहा कल्याण समाज, सिराहा
+                </p>
+            </div> -->
+
+            <div class="golden-divider"></div>
+
+            <div class="info-box">
+                <p>
+                    <i class="fas fa-building"></i>
+                    <span class="company-highlight">MantraSphere Innovation Pvt Ltd</span>
+                </p>
+                <p>
+                    <i class="fas fa-map-marker-alt"></i>
+                    Dhangadhimai-10, Siraha
+                </p>
+                <p>
+                    <i class="fas fa-flag"></i>
+                    मधेश प्रदेश, नेपाल
+                </p>
+                <p>
+                    <i class="fas fa-calendar-alt"></i>
+                    मिति: २०८2 चैत्र २७ र 28 गते
+                </p>
+            </div>
+
+            <!-- CTA Button -->
+            <a href="https://mantrasphere.com.np/" class="cta-button" target="_blank">
+                🎯 CLICK HERE <i class="fas fa-arrow-right"></i>
+            </a>
+
+            <!-- Social Media Section - WITH WHATSAPP -->
+            <div class="social-section">
+                <h3 class="social-heading">हामीसँग जोडिनुहोस् | Connect With Us</h3>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/mantrasphere" target="_blank" class="social-link facebook" title="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://www.instagram.com/mantrasphere.official/" target="_blank" class="social-link instagram" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://wa.me/+9779824763981" target="_blank" class="social-link whatsapp" title="WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-icon">🏆</div>
+            <p class="footer-text">✨ Celebrating a Decade of Unity & Excellence ✨</p>
+            <p class="footer-text footer-nepali">एक दशकको एकता र उत्कृष्टता</p>
+            <div class="golden-divider" style="margin: 25px auto;"></div>
+            <p class="footer-text">&copy; 2026 MantraSphere Innovations. All Rights Reserved.</p>
+            <p class="footer-text" style="font-size: 16px;">
+                🌟 Proudly Serving the Madhesh Pradesh of Nepal 🌟
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Hide loader
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 2000);
+        });
+
+        // Create sparkles with mixed colors
+        function createSparkles() {
+            const sparklesContainer = document.getElementById('sparkles');
+            const sparkleSymbols = ['✨', '⭐', '💫', '🌟', '✦', '❋', '✧', '◆'];
+            const colors = ['#FFD700', '#00d4ff', '#DC143C', '#FFA500'];
+            
+            for (let i = 0; i < 40; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.classList.add('sparkle');
+                sparkle.textContent = sparkleSymbols[Math.floor(Math.random() * sparkleSymbols.length)];
+                sparkle.style.color = colors[Math.floor(Math.random() * colors.length)];
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDelay = Math.random() * 3 + 's';
+                sparkle.style.fontSize = (Math.random() * 25 + 15) + 'px';
+                sparklesContainer.appendChild(sparkle);
+            }
+        }
+
+        // Create fireworks with merged colors
+        function createFireworks() {
+            const fireworksContainer = document.getElementById('fireworks');
+            const colors = ['#DC143C', '#FFD700', '#00d4ff', '#FFA500', '#0f3460'];
+            
+            setInterval(() => {
+                const centerX = Math.random() * window.innerWidth;
+                const centerY = Math.random() * (window.innerHeight * 0.6);
+                
+                for (let i = 0; i < 20; i++) {
+                    const firework = document.createElement('div');
+                    firework.classList.add('firework');
+                    firework.style.left = centerX + 'px';
+                    firework.style.top = centerY + 'px';
+                    firework.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    
+                    const angle = (Math.PI * 2 * i) / 20;
+                    const velocity = 50 + Math.random() * 50;
+                    const tx = Math.cos(angle) * velocity;
+                    const ty = Math.sin(angle) * velocity;
+                    
+                    firework.style.setProperty('--tx', tx + 'px');
+                    firework.style.setProperty('--ty', ty + 'px');
+                    
+                    fireworksContainer.appendChild(firework);
+                    
+                    setTimeout(() => firework.remove(), 2000);
+                }
+            }, 3000);
+        }
+
+        createSparkles();
+        createFireworks();
+
+        // CTA Button ripple effect
+        const ctaButton = document.querySelector('.cta-button');
+        ctaButton.addEventListener('click', function(e) {
+            const ripple = document.createElement('span');
+            ripple.style.position = 'absolute';
+            ripple.style.borderRadius = '50%';
+            ripple.style.background = 'radial-gradient(circle, rgba(255, 215, 0, 0.8), rgba(0, 212, 255, 0.6))';
+            ripple.style.width = '100px';
+            ripple.style.height = '100px';
+            ripple.style.marginLeft = '-50px';
+            ripple.style.marginTop = '-50px';
+            
+            const rect = this.getBoundingClientRect();
+            ripple.style.left = (e.clientX - rect.left) + 'px';
+            ripple.style.top = (e.clientY - rect.top) + 'px';
+            ripple.style.animation = 'ripple 1s ease-out';
+            
+            this.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 1000);
+        });
+
+        // Ripple animation
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes ripple {
+                from {
+                    opacity: 1;
+                    transform: scale(0);
+                }
+                to {
+                    opacity: 0;
+                    transform: scale(5);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Intersection Observer
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.main-card, .social-section, .footer').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Confetti celebration with merged colors
+        function createCelebrationConfetti() {
+            const colors = ['#DC143C', '#FFD700', '#00d4ff', '#FFA500', '#0f3460'];
+            const shapes = ['●', '■', '▲', '★', '♦', '◆', '✦'];
+            
+            for (let i = 0; i < 70; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+                    confetti.style.position = 'fixed';
+                    confetti.style.fontSize = (Math.random() * 30 + 15) + 'px';
+                    confetti.style.color = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-50px';
+                    confetti.style.zIndex = '9997';
+                    confetti.style.pointerEvents = 'none';
+                    confetti.style.textShadow = `0 0 10px ${colors[Math.floor(Math.random() * colors.length)]}`;
+                    
+                    document.body.appendChild(confetti);
+                    
+                    const duration = Math.random() * 3 + 3;
+                    const rotation = Math.random() * 720;
+                    const drift = (Math.random() - 0.5) * 400;
+                    
+                    confetti.animate([
+                        { transform: 'translateY(0) rotate(0deg) translateX(0)', opacity: 1 },
+                        { transform: `translateY(${window.innerHeight + 100}px) rotate(${rotation}deg) translateX(${drift}px)`, opacity: 0 }
+                    ], {
+                        duration: duration * 1000,
+                        easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                    }).onfinish = () => confetti.remove();
+                }, i * 100);
+            }
+        }
+
+        setTimeout(createCelebrationConfetti, 2200);
+    </script>
+</body>
+</html>
